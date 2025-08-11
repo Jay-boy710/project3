@@ -1,0 +1,36 @@
+Algorithm SentenceAnalysis
+// This algorithm reads a sentence (ending with a period) character by character
+// and determines: length of the sentence, number of words, and number of vowels.
+
+Var
+    lengthCounter, wordCounter, vowelCounter : Integer
+    ch : Character
+
+Begin
+    lengthCounter <- 0
+    wordCounter <- 1      // Starts at 1 because there's at least one word
+    vowelCounter <- 0
+
+    // Read first character
+    Read(ch)
+
+    While ch <> '.' Do
+        lengthCounter <- lengthCounter + 1
+
+        If ch = ' ' Then
+            wordCounter <- wordCounter + 1
+        EndIf
+
+        If ch = 'a' Or ch = 'e' Or ch = 'i' Or ch = 'o' Or ch = 'u' Or
+           ch = 'A' Or ch = 'E' Or ch = 'I' Or ch = 'O' Or ch = 'U' Then
+            vowelCounter <- vowelCounter + 1
+        EndIf
+
+        // Read next character
+        Read(ch)
+    EndWhile
+
+    Output "Length of sentence (characters): ", lengthCounter
+    Output "Number of words: ", wordCounter
+    Output "Number of vowels: ", vowelCounter
+End
